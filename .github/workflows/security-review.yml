@@ -19,8 +19,7 @@ jobs:
       - name: 2. Setup Node.js Environment
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: 'npm'
+          node-version: 22
 
       - name: 3. Automatic Backend Framework & Tech Detection
         run: |
@@ -44,9 +43,9 @@ jobs:
       - name: 4. Install Dependencies
         run: |
           if [ -d "server" ]; then
-            cd server && npm ci || npm install
+            cd server && npm install
           else
-            npm ci || npm install
+            npm install
           fi
 
       - name: 5. SAST Security Scan (Semgrep)

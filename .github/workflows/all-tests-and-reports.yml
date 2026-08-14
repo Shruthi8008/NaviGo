@@ -19,16 +19,15 @@ jobs:
       - name: 2. Setup Node.js Environment
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: 'npm'
+          node-version: 22
 
       - name: 3. Install Test Dependencies
         run: |
           echo "Installing dependencies across all test suites..."
-          cd selenium-tests && npm ci || npm install && cd ..
-          cd appium-tests && npm ci || npm install && cd ..
-          cd load-tests && npm ci || npm install && cd ..
-          cd server && npm ci || npm install && cd ..
+          cd selenium-tests && npm install && cd ..
+          cd appium-tests && npm install && cd ..
+          cd load-tests && npm install && cd ..
+          cd server && npm install && cd ..
 
       - name: 4. Execute Test 1 - Selenium E2E Web Suite (300 Cases)
         run: |
