@@ -1,0 +1,40 @@
+name: SafeRoute CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-[#]
+          node-version: '18'
+
+      - name: Install & Test Server
+        run: |
+          cd server
+          npm install
+          npm test --if-present
+
+      - name: Install & Build Client
+        run: |
+          cd client
+          npm install
+          npm run build
+
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Build Docker Images
+        run: |
+          docker compose build

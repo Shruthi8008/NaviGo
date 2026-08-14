@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #6C3FC5;
+  --color-secondary: #00BFA5;
+  --color-safe: #2ECC71;
+  --color-moderate: #F39C12;
+  --color-danger: #E74C3C;
+  --color-bg: #0F0F1A;
+  --color-surface: #1A1A2E;
+  --color-card: #22223B;
+  --color-text: #E8E8F0;
+  --color-muted: #9898B0;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #1A1A2E;
+}
+::-webkit-scrollbar-thumb {
+  background: #3A3A5E;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6C3FC5;
+}
+
+/* Glassmorphism helpers */
+.glass-panel {
+  background: rgba(26, 26, 46, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  background: rgba(34, 34, 59, 0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Pulsing animations for active user dot and SOS ring */
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.4); opacity: 0.2; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+.pulse-location-dot {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  background-color: #00BFA5;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #00BFA5;
+}
+
+.pulse-location-dot::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  bottom: -8px;
+  border-radius: 50%;
+  background-color: rgba(0, 191, 165, 0.4);
+  animation: pulse-ring 2s infinite ease-in-out;
+}
+
+/* Hide navbar and shrink main wrapper during fullscreen GPS navigation */
+body.navigation-mode nav,
+body.navigation-mode header {
+  display: none !important;
+}
+
+body.navigation-mode main {
+  padding-top: 0 !important;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}

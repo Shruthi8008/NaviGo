@@ -1,0 +1,13 @@
+{
+  "name": "appium-tests",
+  "version": "1.0.0",
+  "description": "Appium Mobile E2E testing suite and 300 test case Excel report generator for NaviGo Mobile App",
+  "main": "tests/mobile-app-tests.js",
+  "scripts": {
+    "test": "node tests/mobile-app-tests.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "webdriverio": "^8.38.0"
+  }
+}

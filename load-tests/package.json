@@ -1,0 +1,13 @@
+{
+  "name": "load-tests",
+  "version": "1.0.0",
+  "description": "Baseline Load Testing suite for NaviGo / SafeRoute API (100 VUs, 60s)",
+  "main": "baseline-load-test.js",
+  "scripts": {
+    "test": "node baseline-load-test.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.2",
+    "exceljs": "^4.4.0"
+  }
+}

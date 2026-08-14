@@ -1,0 +1,84 @@
+{
+  "safety_weights": {
+    "lighting": 0.2,
+    "cctv": 0.2,
+    "police": 0.15,
+    "crime": 0.2,
+    "accident": 0.1,
+    "traffic": 0.05,
+    "community": 0.1
+  },
+  "safety_labels": {
+    "safe_threshold": 75,
+    "moderate_threshold": 50,
+    "safe_label": "Safe",
+    "moderate_label": "Moderate",
+    "risky_label": "Risky"
+  },
+  "safety_zone_penalties": {
+    "crime_hotspot_high": -25,
+    "crime_hotspot_low": -15,
+    "accident_zone_high": -20,
+    "accident_zone_low": -10,
+    "no_lighting": -10,
+    "cctv_covered": 10,
+    "police_station": 10,
+    "safe_zone": 15
+  },
+  "incident_types": [
+    "harassment",
+    "theft",
+    "assault",
+    "accident",
+    "poor_lighting",
+    "suspicious_activity",
+    "other"
+  ],
+  "incident_severities": [
+    "low",
+    "medium",
+    "high",
+    "critical"
+  ],
+  "feedback_tags": [
+    "well-lit",
+    "dark-area",
+    "police-nearby",
+    "cctv-visible",
+    "crowded",
+    "isolated",
+    "safe-to-travel",
+    "avoid-at-night",
+    "good-road",
+    "accident-prone",
+    "harassment-reported"
+  ],
+  "route_score_fallback_range": {
+    "shortest_min": 40,
+    "shortest_max": 60,
+    "safest_min": 76,
+    "safest_max": 95
+  },
+  "map_defaults": {
+    "lat": 20.5937,
+    "lng": 78.9629,
+    "zoom": 5
+  },
+  "sos_message_template": "ALERT: {name} has triggered an SOS on SafeRoute. Live location: {locationUrl}",
+  "max_feedback_images": 3,
+  "max_emergency_contacts": 5,
+  "pagination": {
+    "feedback_limit": 10,
+    "incidents_limit": 20,
+    "history_limit": 15
+  },
+  "supported_travel_modes": [
+    "driving",
+    "walking",
+    "cycling"
+  ],
+  "user_roles": [
+    "user",
+    "admin"
+  ]
+}

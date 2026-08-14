@@ -1,0 +1,50 @@
+[
+  {
+    "type": "harassment",
+    "severity": "high",
+    "address": "Near Old Airport Junction",
+    "description": "Catcalling reported by group near bus shelter at 9:30 PM",
+    "status": "verified",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        77.625,
+        12.955
+      ]
+    },
+    "occurredAt": "2026-08-11T06:16:12.549Z",
+    "upvotes": 14
+  },
+  {
+    "type": "poor_lighting",
+    "severity": "medium",
+    "address": "7th Block Koramangala Park Lane",
+    "description": "Dark alley, street lights non-functional",
+    "status": "verified",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        77.615,
+        12.938
+      ]
+    },
+    "occurredAt": "2026-08-10T06:16:12.549Z",
+    "upvotes": 9
+  },
+  {
+    "type": "suspicious_activity",
+    "severity": "medium",
+    "address": "Indiranagar 100ft Road Alley",
+    "description": "Unidentified loitering individuals near parking area",
+    "status": "pending",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        77.638,
+        12.978
+      ]
+    },
+    "occurredAt": "2026-08-12T06:16:12.549Z",
+    "upvotes": 5
+  }
+]
